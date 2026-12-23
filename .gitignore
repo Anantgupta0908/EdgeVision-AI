@@ -22,4 +22,5 @@ Thumbs.db
 # Generated datasets and models
 data/
 models/
-results/
+results/*
+!results/stage3_cnn_improvement.md

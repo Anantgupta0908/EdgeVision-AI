@@ -37,7 +37,7 @@ classes = test_dataset.classes
 # 3. Load trained model
 model = EdgeVisionCNN().to(device)
 model.load_state_dict(
-    torch.load("models/cifar10_cnn.pth", map_location=device, weights_only=True)
+    torch.load("models/cifar10_cnn_augmented.pth", map_location=device, weights_only=True)
 )
 model.eval()
 
@@ -125,7 +125,7 @@ print("-----------------------------")
 
 gpu_model = EdgeVisionCNN()
 gpu_model.load_state_dict(
-    torch.load("models/cifar10_cnn.pth", map_location="cpu", weights_only=True)
+    torch.load("models/cifar10_cnn_augmented.pth", map_location="cpu", weights_only=True)
 )
 
 gpu_latency = measure_latency(gpu_model, sample_image, device)
@@ -133,10 +133,19 @@ print(f"{device.type.upper()} latency: {gpu_latency:.3f} ms")
 
 cpu_model = EdgeVisionCNN()
 cpu_model.load_state_dict(
-    torch.load("models/cifar10_cnn.pth", map_location="cpu", weights_only=True)
+    torch.load("models/cifar10_cnn_augmented.pth", map_location="cpu", weights_only=True)
 )
 
 cpu_latency = measure_latency(cpu_model, sample_image, torch.device("cpu"))
 print(f"CPU latency: {cpu_latency:.3f} ms")
+# 6. Measure model size
+import os
 
+model_path = "models/cifar10_cnn_augmented.pth"
+model_size = os.path.getsize(model_path) / (1024 * 1024)
+
+print("\nMODEL INFORMATION")
+print("-----------------")
+print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
+print(f"Model size: {model_size:.2f} MB")
 print("\nEvaluation completed.")

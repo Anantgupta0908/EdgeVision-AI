@@ -19,8 +19,21 @@ if device.type == "cuda":
     print("GPU:", torch.cuda.get_device_name(0))
 
 
-# 2. Image preprocessing
-transform = transforms.Compose([
+# 2. Image preprocessing and data augmentation
+
+# Training transformations
+train_transform = transforms.Compose([
+    transforms.RandomCrop(32, padding=4),
+    transforms.RandomHorizontalFlip(),
+    transforms.ToTensor(),
+    transforms.Normalize(
+        (0.4914, 0.4822, 0.4465),
+        (0.2470, 0.2435, 0.2616)
+    )
+])
+
+# Testing transformations (no augmentation)
+test_transform = transforms.Compose([
     transforms.ToTensor(),
     transforms.Normalize(
         (0.4914, 0.4822, 0.4465),
@@ -30,18 +43,19 @@ transform = transforms.Compose([
 
 
 # 3. Load CIFAR-10 dataset
+
 train_dataset = datasets.CIFAR10(
     root="data",
     train=True,
     download=True,
-    transform=transform
+    transform=train_transform
 )
 
 test_dataset = datasets.CIFAR10(
     root="data",
     train=False,
     download=True,
-    transform=transform
+    transform=test_transform
 )
 
 
@@ -152,12 +166,10 @@ print("-------------------")
 print(f"Test Accuracy: {test_accuracy:.2f}%")
 
 
-# 10. Save trained model
-os.makedirs("models", exist_ok=True)
-
 torch.save(
     model.state_dict(),
-    "models/cifar10_cnn.pth"
+    "models/cifar10_cnn_augmented.pth"
 )
 
 print("\nModel saved successfully!")
+
