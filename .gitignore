@@ -24,3 +24,10 @@ data/
 models/
 results/*
 !results/stage3_cnn_improvement.md
+!results/stage4_mobilenet.md
+!results/stage5_optimization.md
+!results/mobilenet_history.json
+!results/benchmark.json
+!results/benchmark.png
+!results/android_expected.json
+*.apk

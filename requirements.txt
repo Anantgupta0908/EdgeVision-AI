@@ -1,0 +1,10 @@
+# Install PyTorch first with the CUDA build that matches your driver:
+# https://pytorch.org/get-started/locally/
+torch>=2.6
+torchvision
+numpy
+onnx
+onnxscript
+onnxruntime
+matplotlib
+sympy
