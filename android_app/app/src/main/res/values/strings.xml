@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">EdgeVision AI</string>
+    <string name="model">Model</string>
+    <string name="gallery">Choose photo</string>
+    <string name="camera">Start camera</string>
+    <string name="stop_camera">Stop camera</string>
+    <string name="benchmark">Run benchmark on 500 test images</string>
+    <string name="intro">Choose a photo or start the camera. Everything runs on this phone.</string>
+    <string name="scope">Knows 10 classes: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck.</string>
+    <string name="benchmarking">Benchmark running…</string>
+    <string name="camera_denied">Camera permission was not given. You can still choose a photo.</string>
+    <string name="preview_description">Image being classified</string>
+</resources>
